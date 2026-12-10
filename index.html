@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="J-AI Playbook — from first principles to AI in practice. An interactive guide to artificial intelligence, mathematics, machine learning, neural networks, and responsible AI." />
+  <meta name="author" content="Jayasurya SM" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>J-AI Playbook — From first principles to AI in practice</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+
+  <!-- Three.js for real 3D -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="content.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ═══════════════════════════════════════════════════════ SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+    <a class="brand" href="#" aria-label="J-AI Playbook home" data-view="home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false">
+          <path d="M5.5 9.5c4.8-1.6 9.1-.9 14.5 2.1v19c-4.6-2.6-9.2-3.2-14.5-1.3z" fill="#f3f8fc" stroke="#294d68" stroke-linejoin="round" stroke-width="1.7"/>
+          <path d="M34.5 9.5c-4.8-1.6-9.1-.9-14.5 2.1v19c4.6-2.6 9.2-3.2 14.5-1.3z" fill="#fff" stroke="#294d68" stroke-linejoin="round" stroke-width="1.7"/>
+          <path d="M9.5 15.5c2.6-.5 5-.1 7.3 1.1m-7.3 3.2c2.6-.5 5-.1 7.3 1.1m13.7-5.4c-2.6-.5-5-.1-7.3 1.1m7.3 3.2c-2.6-.5-5-.1-7.3 1.1" fill="none" stroke="#1683cb" stroke-linecap="round" stroke-width="1.5"/>
+          <path d="m31 2.8 1.1 2.5 2.5 1.1-2.5 1.1L31 10l-1.1-2.5-2.5-1.1 2.5-1.1z" fill="#b98c40"/>
+        </svg>
+      </span>
+      <span class="brand-lockup">
+        <span class="brand-name">J-AI <b>Playbook</b></span>
+        <span class="brand-subtitle">From first principles to AI in practice</span>
+      </span>
+    </a>
+    <button class="icon-button sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+
+    <div class="sidebar-label">YOUR LEARNING SPACE</div>
+    <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span><span>Overview</span></button>
+    <button class="nav-link" data-view="curriculum"><span class="nav-icon">▤</span><span>Learning path</span><span class="nav-count" id="sidebar-count">0</span></button>
+    <button class="nav-link" data-view="interviews"><span class="nav-icon">⌕</span><span>Interview practice</span><span class="nav-count" id="interview-count">0</span></button>
+    <button class="nav-link" data-view="glossary"><span class="nav-icon">Aa</span><span>AI glossary</span></button>
+    <button class="nav-link" data-view="bibliography"><span class="nav-icon">📚</span><span>Further study</span></button>
+
+    <div class="sidebar-label topic-label">THE CURRICULUM</div>
+    <div class="sidebar-modules" id="sidebar-modules"></div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-bookmarks">
+        <div class="sidebar-label">YOUR BOOKMARKS</div>
+        <div id="bookmark-list" class="bookmark-list"></div>
+      </div>
+      <p class="sidebar-footnote">Curiosity is a great place to start.</p>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════ MAIN -->
+  <main class="main-content" id="main-content">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation">☰</button>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <span>J-AI Playbook</span>
+        <span class="crumb-divider" aria-hidden="true">/</span>
+        <strong id="breadcrumb-current">Overview</strong>
+      </nav>
+      <div class="topbar-actions">
+        <div class="difficulty-filter" id="difficulty-filter" role="group" aria-label="Filter by difficulty">
+          <button class="diff-btn active" data-diff="all" aria-pressed="true">All</button>
+          <button class="diff-btn" data-diff="beginner" aria-pressed="false">Beginner</button>
+          <button class="diff-btn" data-diff="intermediate" aria-pressed="false">Intermediate</button>
+          <button class="diff-btn" data-diff="advanced" aria-pressed="false">Advanced</button>
+        </div>
+        <label class="search-box" aria-label="Search lessons">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search concepts…" autocomplete="off" aria-label="Search lessons" />
+          <kbd aria-label="Keyboard shortcut: Control K">⌘K</kbd>
+        </label>
+        <button class="icon-button help-button" id="help-button" aria-label="About this playbook">?</button>
+      </div>
+    </header>
+
+    <!-- ─────────────────────────────────────────────── HOME VIEW -->
+    <section class="view active" id="home-view" aria-label="Course overview">
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> COURSE OVERVIEW</div>
+          <h1>AI, from <span>first principles.</span></h1>
+          <p class="welcome-copy">A guided course with worked mathematics, practical code, visual models, and career interview practice—from beginner concepts to degree-level foundations.</p>
+        </div>
+      </div>
+
+      <section class="hero-card" aria-label="Course introduction">
+        <div class="hero-copy">
+          <span class="hero-kicker">YOUR COURSE GUIDE</span>
+          <h2>Build the foundations.<br />Apply them in <em>practice.</em></h2>
+          <p>Work through connected lessons, numerical examples, coding explanations, and interactive visualizations. Open the interview tab to practise explaining what you learn.</p>
+          <button class="button button-light" id="continue-button">Start learning <span aria-hidden="true">→</span></button>
+          <div class="hero-meta">
+            <span>◷ &nbsp;<span id="hero-chapter-count">0</span> chapters</span>
+            <span>✳ &nbsp;Beginner to degree-level foundations</span>
+            <span>⬡ &nbsp;Interview practice by experience</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Animated neural network illustration">
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="network-scene" id="network-scene" aria-hidden="true">
+            <svg class="network-lines" viewBox="0 0 360 245">
+              <g class="connections">
+                <path d="M56 50 L166 35 M56 50 L166 92 M56 50 L166 150 M56 50 L166 208
+                         M56 108 L166 35 M56 108 L166 92 M56 108 L166 150 M56 108 L166 208
+                         M56 166 L166 35 M56 166 L166 92 M56 166 L166 150 M56 166 L166 208
+                         M56 224 L166 35 M56 224 L166 92 M56 224 L166 150 M56 224 L166 208
+                         M166 35 L292 64 M166 92 L292 64 M166 150 L292 64 M166 208 L292 64
+                         M166 35 L292 180 M166 92 L292 180 M166 150 L292 180 M166 208 L292 180"/>
+              </g>
+              <g class="nodes input-nodes"><circle cx="56" cy="50" r="8"/><circle cx="56" cy="108" r="8"/><circle cx="56" cy="166" r="8"/><circle cx="56" cy="224" r="8"/></g>
+              <g class="nodes hidden-nodes"><circle cx="166" cy="35" r="8"/><circle cx="166" cy="92" r="8"/><circle cx="166" cy="150" r="8"/><circle cx="166" cy="208" r="8"/></g>
+              <g class="nodes output-nodes"><circle cx="292" cy="64" r="9"/><circle cx="292" cy="180" r="9"/></g>
+            </svg>
+            <span class="layer-tag layer-input">INPUT</span>
+            <span class="layer-tag layer-hidden">HIDDEN LAYERS</span>
+            <span class="layer-tag layer-output">OUTPUT</span>
+          </div>
+          <div class="art-caption"><span class="pulse-dot" aria-hidden="true"></span> A neural network, at a glance</div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div><span class="section-kicker">COURSE ROADMAP</span><h2>Work through the playbook</h2></div>
+        <button class="text-button" data-view="curriculum">Explore all chapters <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="roadmap-grid" id="roadmap-grid" role="list"></div>
+
+      <div class="bottom-grid">
+        <section class="resume-card" aria-label="Resume learning">
+          <div class="resume-icon" aria-hidden="true">✦</div>
+          <div class="resume-copy">
+            <span class="section-kicker">A GOOD PLACE TO BEGIN</span>
+            <h3 id="resume-title">Start with the big picture</h3>
+            <p id="resume-description">Discover what we mean when we say "artificial intelligence."</p>
+          </div>
+          <button class="button button-blue" id="resume-button">Open chapter <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="quote-card" aria-label="Guiding principle">
+          <span class="quote-mark" aria-hidden="true">"</span>
+          <blockquote>AI isn't magic. It's a set of ideas we can learn, question, and build with.</blockquote>
+          <span class="quote-source">THE SPIRIT OF THIS PLAYBOOK</span>
+        </section>
+      </div>
+      <section class="author-card" aria-labelledby="author-title">
+        <div class="author-monogram" aria-hidden="true">JS</div>
+        <div class="author-content">
+          <span class="section-kicker">ABOUT THE AUTHOR</span>
+          <h2 id="author-title">Jayasurya SM</h2>
+          <p class="author-role">AI Engineer · Generative AI · Agentic Systems</p>
+          <p class="author-bio">Jayasurya created and authored this playbook. His portfolio describes nearly four years across AI, data, and analytics, including about two years building LLM, RAG, and agentic AI systems with Python and FastAPI.</p>
+          <div class="author-highlights">
+            <div><strong>Selected work</strong><span>Azure OpenAI RAG systems, Iris multi-tenant AI backend, KIMS bed-occupancy forecasting, and Fairborrow document intelligence.</span></div>
+            <div><strong>Speaking &amp; research</strong><span>Trains engineering teams on Azure AI and speaks at technology conferences. His profile lists research in AIP Conference Proceedings.</span></div>
+            <div><strong>Education</strong><span>MBA in Digital Marketing &amp; Data Analytics; B.Com in Computer Application.</span></div>
+          </div>
+          <a class="author-link" href="https://jayasuryasm-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">Read Jayasurya's full profile <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <footer class="page-footer">J-AI Playbook <span aria-hidden="true">·</span> Written and built by Jayasurya SM <span aria-hidden="true">·</span> Original learning content</footer>
+    </section>
+
+    <!-- ─────────────────────────────────────────────── CURRICULUM VIEW -->
+    <section class="view" id="curriculum-view" aria-label="Full curriculum">
+      <div class="page-intro">
+        <span class="section-kicker">THE ROADMAP</span>
+        <h1>Your path through AI</h1>
+        <p>Go chapter by chapter, or jump straight to the question you're curious about. Each lesson shows its difficulty, estimated time, and prerequisites.</p>
+      </div>
+      <div class="curriculum-summary">
+        <span id="curriculum-chapter-count">0 carefully sequenced chapters</span>
+        <span aria-hidden="true">·</span>
+        <span>From first intuition to current practice</span>
+      </div>
+      <label class="curriculum-difficulty-select" for="curriculum-difficulty-select">
+        <span>Filter by difficulty</span>
+        <select id="curriculum-difficulty-select">
+          <option value="all">All levels</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </label>
+      <div id="curriculum-list" class="curriculum-list" role="list"></div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────── LESSON VIEW -->
+    <section class="view" id="lesson-view" aria-label="Lesson content">
+      <div class="lesson-topline">
+        <button class="back-button" id="back-button" aria-label="Return to all chapters">← &nbsp;All chapters</button>
+        <span class="lesson-position" id="lesson-position" aria-live="polite"></span>
+      </div>
+
+      <div class="lesson-header">
+        <span class="section-kicker" id="lesson-category"></span>
+        <h1 id="lesson-title"></h1>
+        <p id="lesson-subtitle"></p>
+        <div class="lesson-tags">
+          <span id="lesson-level" class="tag-level"></span>
+          <span id="lesson-time" class="tag-time"></span>
+          <span class="tag-interactive">◉ &nbsp;Interactive 3D</span>
+        </div>
+        <div class="lesson-prereqs" id="lesson-prereqs"></div>
+      </div>
+
+      <div class="lesson-layout">
+        <article class="lesson-content" id="lesson-content-article">
+
+          <!-- 01 Goals -->
+          <section class="lesson-block" id="block-goals">
+            <div class="block-heading"><span class="block-number">01</span><h2>Learning goals</h2></div>
+            <div id="lesson-goals" class="goals-card"></div>
+          </section>
+
+          <!-- 02 Big idea -->
+          <section class="lesson-block" id="block-intuition">
+            <div class="block-heading"><span class="block-number">02</span><h2>The big idea</h2></div>
+            <div id="lesson-intuition" class="prose"></div>
+          </section>
+
+          <!-- 03 Analogy + example -->
+          <section class="lesson-block" id="block-example">
+            <div class="block-heading"><span class="block-number">03</span><h2>Make it tangible</h2></div>
+            <div id="lesson-example" class="example-card"></div>
+          </section>
+
+          <!-- 04 Formal definition -->
+          <section class="lesson-block" id="block-formal">
+            <div class="block-heading"><span class="block-number">04</span><h2>Formal definition &amp; vocabulary</h2></div>
+            <div id="lesson-formal" class="formal-card"></div>
+          </section>
+
+          <!-- 05 Math -->
+          <section class="lesson-block" id="block-math">
+            <div class="block-heading"><span class="block-number">05</span><h2>The mathematical lens</h2></div>
+            <div id="lesson-math" class="math-card"></div>
+          </section>
+
+          <!-- 06 3D Visual -->
+          <section class="lesson-block" id="block-visual">
+            <div class="block-heading"><span class="block-number">06</span><h2>See it in 3D</h2></div>
+            <div id="lesson-visual" class="visual-card"></div>
+          </section>
+
+          <!-- 07 Code -->
+          <section class="lesson-block" id="block-code">
+            <div class="block-heading"><span class="block-number">07</span><h2>Try it in code</h2></div>
+            <div id="lesson-code" class="code-card"></div>
+          </section>
+
+          <!-- 08 Misconceptions -->
+          <section class="lesson-block" id="block-misconceptions">
+            <div class="block-heading"><span class="block-number">08</span><h2>Common misconceptions</h2></div>
+            <div id="lesson-misconceptions" class="misconceptions-card"></div>
+          </section>
+
+          <!-- 09 Knowledge check -->
+          <section class="lesson-block" id="block-quiz">
+            <div class="block-heading"><span class="block-number">09</span><h2>Knowledge check</h2></div>
+            <div id="lesson-quiz" class="quiz-card"></div>
+          </section>
+
+          <!-- 10 Practice -->
+          <section class="lesson-block" id="block-practice">
+            <div class="block-heading"><span class="block-number">10</span><h2>Practice problems</h2></div>
+            <div id="lesson-practice" class="practice-card"></div>
+          </section>
+
+          <!-- 11 Explore interactive -->
+          <section class="lesson-block" id="block-explore">
+            <div class="block-heading"><span class="block-number">11</span><h2>Explore the idea</h2></div>
+            <div id="lesson-explore" class="explore-card"></div>
+          </section>
+
+          <!-- 12 Summary + next steps -->
+          <section class="lesson-block" id="block-summary">
+            <div class="block-heading"><span class="block-number">12</span><h2>Summary &amp; next steps</h2></div>
+            <div id="lesson-summary" class="summary-card"></div>
+          </section>
+
+          <div class="lesson-navigation">
+            <button class="button button-outline" id="previous-button" aria-label="Previous chapter">← &nbsp;Previous</button>
+            <button class="button button-bookmark" id="bookmark-button" aria-label="Bookmark this lesson">☆ Bookmark</button>
+            <button class="button button-blue" id="next-button" aria-label="Next chapter">Next chapter &nbsp;→</button>
+          </div>
+        </article>
+
+        <!-- Aside TOC -->
+        <aside class="lesson-aside" aria-label="Lesson table of contents">
+          <div class="aside-card">
+            <span class="section-kicker">IN THIS LESSON</span>
+            <a href="#block-goals">Learning goals <span>01</span></a>
+            <a href="#block-intuition">The big idea <span>02</span></a>
+            <a href="#block-example">Make it tangible <span>03</span></a>
+            <a href="#block-formal">Formal definition <span>04</span></a>
+            <a href="#block-math">Mathematical lens <span>05</span></a>
+            <a href="#block-visual">See it in 3D <span>06</span></a>
+            <a href="#block-code">Try it in code <span>07</span></a>
+            <a href="#block-misconceptions">Misconceptions <span>08</span></a>
+            <a href="#block-quiz">Knowledge check <span>09</span></a>
+            <a href="#block-practice">Practice problems <span>10</span></a>
+            <a href="#block-explore">Explore the idea <span>11</span></a>
+            <a href="#block-summary">Summary <span>12</span></a>
+          </div>
+          <div class="aside-note">
+            <span aria-hidden="true">✳</span>
+            <strong>Progressive depth</strong>
+            <p>Each lesson starts with everyday language, then builds to formal definitions and mathematics. Take the route that feels right.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────── GLOSSARY VIEW -->
+    <section class="view" id="glossary-view" aria-label="AI glossary">
+      <div class="page-intro">
+        <span class="section-kicker">THE LANGUAGE OF AI</span>
+        <h1>A glossary without the gatekeeping</h1>
+        <p>Plain-language explanations for the terms you'll meet along the way.</p>
+      </div>
+      <label class="glossary-search" aria-label="Search glossary terms">
+        <span aria-hidden="true">⌕</span>
+        <input id="glossary-search" type="search" placeholder="Find a term…" aria-label="Search glossary" />
+      </label>
+      <div class="glossary-grid" id="glossary-grid" role="list"></div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────── BIBLIOGRAPHY VIEW -->
+    <section class="view" id="bibliography-view" aria-label="Further study bibliography">
+      <div class="page-intro">
+        <span class="section-kicker">GOING DEEPER</span>
+        <h1>Further study</h1>
+        <p>This playbook is an introduction, not a substitute for specialist texts. These reputable books, courses, and papers extend every topic covered here.</p>
+      </div>
+      <div id="bibliography-list" class="bibliography-list"></div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────── INTERVIEW PRACTICE -->
+    <section class="view" id="interviews-view" aria-label="AI interview practice">
+      <div class="page-intro">
+        <span class="section-kicker">PRACTISE EXPLAINING, NOT MEMORIZING</span>
+        <h1>AI interview practice</h1>
+        <p>Scenario-based questions across AI, mathematics, machine learning, deep learning, language models, responsible AI, and production systems. Choose the experience band that fits the role.</p>
+      </div>
+      <div class="interview-method" aria-label="How to structure an answer">
+        <div><span>01</span><strong>Clarify</strong><small>Restate the goal and constraints.</small></div>
+        <div><span>02</span><strong>Structure</strong><small>Explain the concept before details.</small></div>
+        <div><span>03</span><strong>Ground it</strong><small>Use a concrete example or project.</small></div>
+        <div><span>04</span><strong>Trade off</strong><small>Name risks, alternatives, and limits.</small></div>
+        <div><span>05</span><strong>Verify</strong><small>Say how you would measure success.</small></div>
+      </div>
+      <div class="interview-honesty"><strong>Experience tip:</strong> If you are new to the field, use coursework, a personal project, or a clearly labeled hypothetical. Never present an invented production story as your own.</div>
+      <div class="interview-filters">
+        <label>Experience
+          <select id="interview-experience">
+            <option value="all">All experience levels</option>
+            <option value="fresher">Fresher · 0 years</option>
+            <option value="1-year">Around 1 year</option>
+            <option value="2-3-years">2–3 years</option>
+            <option value="4-5-years">4–5 years</option>
+            <option value="6-8-years">6–8 years</option>
+            <option value="9-plus-years">9+ years</option>
+          </select>
+        </label>
+        <label>Topic
+          <select id="interview-topic"><option value="all">All topics</option></select>
+        </label>
+        <label class="interview-search">Search questions
+          <input id="interview-search" type="search" placeholder="Try “overfitting”, “RAG”, or “drift”" autocomplete="off" />
+        </label>
+        <button class="button button-outline" id="clear-interview-filters" type="button">Clear filters</button>
+      </div>
+      <div class="interview-results" id="interview-results-count" aria-live="polite"></div>
+      <div class="interview-list" id="interview-list"></div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ ABOUT MODAL -->
+<div class="modal-backdrop" id="about-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+  <div class="about-modal">
+    <button class="icon-button modal-close" id="close-modal" aria-label="Close about dialog">×</button>
+    <span class="brand-mark modal-brand" aria-hidden="true">
+      <svg viewBox="0 0 40 40" focusable="false">
+        <path d="M5.5 9.5c4.8-1.6 9.1-.9 14.5 2.1v19c-4.6-2.6-9.2-3.2-14.5-1.3z" fill="#f3f8fc" stroke="#294d68" stroke-linejoin="round" stroke-width="1.7"/>
+        <path d="M34.5 9.5c-4.8-1.6-9.1-.9-14.5 2.1v19c4.6-2.6 9.2-3.2 14.5-1.3z" fill="#fff" stroke="#294d68" stroke-linejoin="round" stroke-width="1.7"/>
+        <path d="M9.5 15.5c2.6-.5 5-.1 7.3 1.1m-7.3 3.2c2.6-.5 5-.1 7.3 1.1m13.7-5.4c-2.6-.5-5-.1-7.3 1.1m7.3 3.2c-2.6-.5-5-.1-7.3 1.1" fill="none" stroke="#1683cb" stroke-linecap="round" stroke-width="1.5"/>
+        <path d="m31 2.8 1.1 2.5 2.5 1.1-2.5 1.1L31 10l-1.1-2.5-2.5-1.1 2.5-1.1z" fill="#b98c40"/>
+      </svg>
+    </span>
+    <span class="section-kicker">A NOTE ABOUT THIS PLAYBOOK</span>
+    <h2 id="modal-heading">Built for understanding, not memorising.</h2>
+    <p><strong>Author:</strong> Jayasurya SM is an AI Engineer focused on Generative AI and Agentic Systems. His portfolio highlights work in Azure OpenAI, RAG, document intelligence, and secure AI backends, alongside training and technology speaking. <a href="https://jayasuryasm-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">View his portfolio ↗</a></p>
+    <p>Each lesson starts with an everyday analogy, works through the mathematics with real numbers, shows an interactive Three.js model with live controls, and ends with a knowledge check and practice problems. Use the separate <strong>Interview practice</strong> area for scenario questions across six experience bands. The content is original — not copied from a textbook.</p>
+    <p>This playbook is a guided introduction. It is not a substitute for specialist textbooks, formal coursework, or expert-reviewed references. Use it as a visual companion while you study deeper sources. The <strong>Further study</strong> section lists reputable books and papers for each topic.</p>
+    <p><strong>Scope:</strong> 16 lessons across seven learning paths, with five extended mathematics modules and a further-study bibliography. This is a guided introduction, not exhaustive coverage of every AI topic; specialist areas such as robotics hardware and medical or legal AI are outside its scope.</p>
+    <button class="button button-blue" id="modal-start">Explore the chapters →</button>
+  </div>
+</div>
+
+<script src="content-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
