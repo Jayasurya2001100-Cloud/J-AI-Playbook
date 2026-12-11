@@ -14,6 +14,7 @@ Open `index.html` in a modern browser. There is no build step, package installat
 - Lesson explanations, original numerical examples, code samples, quizzes, exercises, further reading, and five extended mathematics modules.
 - Interactive Three.js models with live lesson controls, equations, and numerical results, plus accessible text descriptions and model controls.
 - Separate interview practice with 58 scenario-based questions across fresher, 1-year, 2–3-year, 4–5-year, 6–8-year, and 9+ year experience bands. Questions include sample answers, interviewer tips, and follow-ups.
+- An author profile with Jayasurya SM's portrait and four certifications currently marked Earned on his portfolio: AI-900, AI-102, DP-700, and Claude Certified Developer. Pending-verification credentials are excluded.
 - Lesson and glossary search, bookmarks, responsive navigation, and copyable code samples. Progress meters and completion levels are not shown; bookmarks and lesson resumption are stored locally in the browser.
 
 ## Scope and limitations
